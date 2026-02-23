@@ -1,0 +1,18 @@
+[project]
+name = "gb2rs-to-md"
+dynamic = ["version"]
+authors = [{ name = "G3CAT"}]
+description = "Retrieve the latest GB2RS News Script as markdown"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Requests>=2.32.3", "beautifulsoup4>=4.14.2", "markitdown[docx]"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gb2rs_to_md.gb2rs_to_md.__version__" }
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+gb2rs-to-md = "gb2rs_to_md.gb2rs_to_md:main"
